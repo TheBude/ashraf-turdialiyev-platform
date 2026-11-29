@@ -8,50 +8,27 @@ export const dynamic = 'force-dynamic';
 
 export default async function AdminOverviewPage() {
   const admin = await getCurrentAdmin();
-  if (!admin) {
-    redirect('/admin/login');
-  }
+  if (!admin) redirect('/admin/login');
 
-  const [
-    globeCount,
-    destinationsCount,
-    mediaCount,
-    timelineCount,
-    publicationsCount,
-    certificatesCount,
-    unreadMessagesCount,
-    recentMessages,
-    recentGlobe,
-  ] = await Promise.all([
-    prisma.globeLocation.count(),
-    prisma.destination.count(),
-    prisma.mediaAsset.count(),
-    prisma.timelineEvent.count(),
+  const [publications, certificates, globe, media, unread, recent] = await Promise.all([
     prisma.publication.count(),
     prisma.certificate.count(),
+    prisma.globeLocation.count(),
+    prisma.mediaAsset.count(),
     prisma.contactMessage.count({ where: { isRead: false } }),
-    prisma.contactMessage.findMany({
-      take: 5,
-      orderBy: { createdAt: 'desc' },
-    }),
-    prisma.globeLocation.findMany({
-      take: 4,
-      orderBy: { createdAt: 'desc' },
-    }),
+    prisma.contactMessage.findMany({ orderBy: { createdAt: 'desc' }, take: 4 }),
   ]);
 
   return (
     <AdminOverviewClient
-      admin={{ name: admin.name, email: admin.email }}
-      globeCount={globeCount}
-      destinationsCount={destinationsCount}
-      mediaCount={mediaCount}
-      timelineCount={timelineCount}
-      publicationsCount={publicationsCount}
-      certificatesCount={certificatesCount}
-      unreadMessagesCount={unreadMessagesCount}
-      recentMessages={recentMessages}
-      recentGlobe={recentGlobe}
+      counts={{ publications, certificates, globe, media, unread }}
+      recent={recent.map((m) => ({
+        id: m.id,
+        name: m.name,
+        subject: m.subject,
+        isRead: m.isRead,
+        createdAt: m.createdAt.toISOString(),
+      }))}
     />
   );
 }

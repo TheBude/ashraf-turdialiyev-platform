@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
+import { put } from '@vercel/blob';
 import prisma from '@/lib/prisma';
 import { requireAuth } from '@/lib/api-guard';
 import { validateMagicBytes } from '@/lib/magic-bytes';
@@ -52,9 +53,6 @@ export async function POST(request: Request) {
 
     const buffer = Buffer.from(bytes);
 
-    const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
-    await mkdir(uploadsDir, { recursive: true });
-
     // Sanitize filename
     const ext = path.extname(file.name).toLowerCase() || '.jpg';
     const cleanName = path
@@ -70,10 +68,25 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Invalid filename' }, { status: 400 });
     }
 
-    const filePath = path.join(uploadsDir, filename);
-
-    await writeFile(filePath, buffer);
-    const url = `/uploads/${filename}`;
+    let url: string;
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
+      // Production (Vercel): the serverless filesystem is read-only, so store in Vercel Blob.
+      const blob = await put(`uploads/${filename}`, buffer, { access: 'public', contentType: file.type });
+      url = blob.url;
+    } else {
+      // Local development: write into public/uploads.
+      try {
+        const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
+        await mkdir(uploadsDir, { recursive: true });
+        await writeFile(path.join(uploadsDir, filename), buffer);
+        url = `/uploads/${filename}`;
+      } catch {
+        return NextResponse.json(
+          { error: 'File storage is not configured. Connect a Vercel Blob store (BLOB_READ_WRITE_TOKEN).' },
+          { status: 503 }
+        );
+      }
+    }
 
     // Index into MediaAsset
     const mediaAsset = await prisma.mediaAsset.create({

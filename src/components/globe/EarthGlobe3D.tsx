@@ -677,7 +677,7 @@ export default function EarthGlobe3D({
   };
 
   return (
-    <div className={`relative w-full ${height} overflow-hidden rounded-3xl bg-gradient-to-b from-[#101927] via-[#17243A] to-[#0D1522] shadow-2xl border border-navy/10 select-none`}>
+    <div className={`keep-dark relative w-full ${height} overflow-hidden rounded-3xl bg-gradient-to-b from-[#101927] via-[#17243A] to-[#0D1522] shadow-2xl border border-navy/10 select-none`}>
       {/* Three.js Canvas Container */}
       <div ref={containerRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 

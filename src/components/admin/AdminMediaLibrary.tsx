@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { toast } from 'sonner';
+import { useAdminLanguage } from '@/context/AdminLanguageContext';
 import {
   UploadCloud,
   Search,
@@ -33,6 +34,8 @@ interface AdminMediaLibraryProps {
 }
 
 export default function AdminMediaLibrary({ initialAssets }: AdminMediaLibraryProps) {
+  const { adminLang } = useAdminLanguage();
+  const L = (en: string, uz: string) => (adminLang === 'uz' ? uz : en);
   const [assets, setAssets] = useState<MediaAssetItem[]>(initialAssets);
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('ALL');
@@ -140,13 +143,13 @@ export default function AdminMediaLibrary({ initialAssets }: AdminMediaLibraryPr
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B99A5B] mb-1">
             <ImageIcon className="w-4 h-4" />
-            <span>Centralized Media Vault</span>
+            <span>{L('Centralized Media Vault', 'Fayllar ombori')}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17243A]">
-            Media Assets & Library
+            {L('Media Assets & Library', 'Rasm va hujjatlar')}
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Upload, organize, and copy high-resolution imagery, credentials, and expedition records.
+            {L('Upload, organize, and copy high-resolution imagery, credentials, and expedition records.', 'Rasm va PDF fayllarni yuklang va havolasini nusxalang.')}
           </p>
         </div>
 
@@ -165,7 +168,7 @@ export default function AdminMediaLibrary({ initialAssets }: AdminMediaLibraryPr
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#17243A] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#2B4D76] transition shadow-sm disabled:opacity-50"
           >
             <UploadCloud className="w-4 h-4 text-[#eedda5]" />
-            <span>{isUploading ? 'Uploading...' : 'Upload Media'}</span>
+            <span>{isUploading ? L('Uploading...', 'Yuklanmoqda...') : L('Upload Media', 'Fayl yuklash')}</span>
           </button>
         </div>
       </div>

@@ -413,3 +413,75 @@ html { scroll-padding-top: 90px; }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .spin-slow, .pulse-ring { animation: none !important; }
 }
+
+/* =========================================================================
+   ADMIN: small primitives + skin for legacy components (Globe, Media)
+   ========================================================================= */
+
+.icon-btn {
+  width: 2.25rem; height: 2.25rem; border-radius: 9999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgb(var(--c-line) / .15); color: rgb(var(--c-mute));
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.icon-btn:hover { color: rgb(var(--c-turq)); border-color: rgb(var(--c-turq) / .6); }
+
+/* Re-theme the old hard-coded colours so the legacy admin screens follow the new palette and theme. */
+.admin-skin .bg-white,
+.admin-skin .bg-white\/70,
+.admin-skin .bg-slate-50,
+.admin-skin .bg-slate-50\/80,
+.admin-skin .bg-\[\#F8F8F5\],
+.admin-skin .bg-\[\#EAF1F8\],
+.admin-skin .bg-\[\#161b26\],
+.admin-skin .bg-\[\#141824\],
+.admin-skin .bg-\[\#10141e\],
+.admin-skin .bg-\[\#17243A\],
+.admin-skin .bg-slate-800 { background-color: rgb(var(--c-panel)) !important; backdrop-filter: none !important; }
+.admin-skin .bg-slate-100,
+.admin-skin .hover\:bg-slate-100:hover,
+.admin-skin .hover\:bg-slate-50:hover,
+.admin-skin .hover\:bg-slate-200:hover,
+.admin-skin .hover\:bg-\[\#141824\]:hover,
+.admin-skin .hover\:bg-\[\#EAF1F8\]:hover { background-color: rgb(var(--c-panel2)) !important; }
+
+.admin-skin .border-slate-100,
+.admin-skin .border-slate-200,
+.admin-skin .border-slate-200\/60,
+.admin-skin .border-slate-200\/80,
+.admin-skin .border-slate-300,
+.admin-skin .border-slate-700,
+.admin-skin .border-slate-800 { border-color: rgb(var(--c-line) / .12) !important; }
+
+.admin-skin .text-white,
+.admin-skin .text-black,
+.admin-skin .text-slate-900,
+.admin-skin .text-slate-700,
+.admin-skin .text-slate-300,
+.admin-skin .text-\[\#17243A\],
+.admin-skin .text-\[\#101827\] { color: rgb(var(--c-fg)) !important; }
+.admin-skin .text-slate-600,
+.admin-skin .text-slate-500,
+.admin-skin .text-slate-400 { color: rgb(var(--c-mute)) !important; }
+
+/* gold -> turquoise */
+.admin-skin .text-\[\#B99A5B\],
+.admin-skin .text-\[\#d4af37\],
+.admin-skin .text-\[\#eedda5\],
+.admin-skin .hover\:text-\[\#B99A5B\]:hover { color: rgb(var(--c-turq)) !important; }
+.admin-skin .border-\[\#B99A5B\],
+.admin-skin .hover\:border-\[\#B99A5B\]:hover,
+.admin-skin .focus\:border-\[\#B99A5B\]:focus { border-color: rgb(var(--c-turq)) !important; }
+.admin-skin .bg-\[\#d4af37\],
+.admin-skin .bg-\[\#B99A5B\],
+.admin-skin .hover\:bg-\[\#eedda5\]:hover,
+.admin-skin .hover\:bg-\[\#2B4D76\]:hover,
+.admin-skin [class*="from-[#d4af37]"],
+.admin-skin [class*="from-[#B99A5B]"] { background-image: none !important; background-color: rgb(var(--c-turq)) !important; color: rgb(var(--c-bg)) !important; }
+
+.admin-skin input,
+.admin-skin select,
+.admin-skin textarea { background-color: rgb(var(--c-bg)) !important; border-color: rgb(var(--c-line) / .15) !important; color: rgb(var(--c-fg)) !important; }
+
+.admin-skin .keep-dark .text-white { color: #fff !important; }
+.admin-skin .keep-dark .text-slate-400 { color: rgb(148 163 184) !important; }

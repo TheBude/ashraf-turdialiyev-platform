@@ -6,12 +6,15 @@ import ImageUploader from '@/components/media/ImageUploader';
 import MultiImageUploader from '@/components/media/MultiImageUploader';
 import { toast } from 'sonner';
 import { Globe, Plus, Trash2, Edit2, MapPin, Eye, CheckCircle2, AlertCircle } from 'lucide-react';
+import { useAdminLanguage } from '@/context/AdminLanguageContext';
 
 interface AdminGlobeManagerProps {
   initialLocations: GlobeLocationItem[];
 }
 
 export default function AdminGlobeManager({ initialLocations }: AdminGlobeManagerProps) {
+  const { adminLang } = useAdminLanguage();
+  const L = (en: string, uz: string) => (adminLang === 'uz' ? uz : en);
   const [locations, setLocations] = useState<GlobeLocationItem[]>(initialLocations);
   const [selectedMarkerId, setSelectedMarkerId] = useState<string | null>(null);
   const [isEditing, setIsEditing] = useState(false);
@@ -195,13 +198,13 @@ export default function AdminGlobeManager({ initialLocations }: AdminGlobeManage
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B99A5B] mb-1">
             <Globe className="w-4 h-4" />
-            <span>Interactive 3D Visual Coordinates Manager</span>
+            <span>{L('Interactive 3D Visual Coordinates Manager', '3D globus: koordinatalarni belgilash')}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17243A]">
-            Global Earth Locations
+            {L('Global Earth Locations', 'Globusdagi davlatlar')}
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Click on the 3D Earth sphere to automatically set exact geographical coordinates, then attach stories and media.
+            {L('Click on the 3D Earth sphere to automatically set exact geographical coordinates, then attach stories and media.', 'Koordinatani belgilash uchun globusni bosing, so‘ng matn va rasm biriktiring.')}
           </p>
         </div>
 
@@ -210,7 +213,7 @@ export default function AdminGlobeManager({ initialLocations }: AdminGlobeManage
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#17243A] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#2B4D76] transition shadow-sm"
         >
           <Plus className="w-4 h-4" />
-          <span>New Location</span>
+          <span>{L('New Location', 'Yangi nuqta')}</span>
         </button>
       </div>
 
@@ -219,7 +222,7 @@ export default function AdminGlobeManager({ initialLocations }: AdminGlobeManage
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold text-[#17243A]">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Visual Coordinate Raycaster: Click anywhere on Earth</span>
+            <span>{L('Visual Coordinate Raycaster: Click anywhere on Earth', 'Globusning istalgan joyini bosing')}</span>
           </div>
           <span className="text-xs font-mono text-slate-400">
             {locations.length} live pins
@@ -242,7 +245,7 @@ export default function AdminGlobeManager({ initialLocations }: AdminGlobeManage
         <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
           <div>
             <h2 className="text-xl font-bold text-[#17243A]">
-              {isEditing ? `Edit Location: ${formData.title}` : 'Add New Location to 3D Globe'}
+              {isEditing ? `${L('Edit Location', 'Tahrirlash')}: ${formData.title}` : L('Add New Location to 3D Globe', 'Globusga yangi nuqta qo‘shish')}
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Enter multilingual information, categories, and upload photographs.

@@ -1,10 +1,6 @@
-import React from 'react';
-import AdminExperienceManager from '@/components/admin/AdminExperienceManager';
+import { redirect } from 'next/navigation';
 
-export const metadata = {
-  title: 'Experience & Appointments | Ashraf Turdialiyev CMS',
-};
-
-export default function AdminExperiencePage() {
-  return <AdminExperienceManager />;
+// This module no longer drives anything on the public site; send people to the overview.
+export default function Page() {
+  redirect('/admin');
 }

@@ -1,8 +1,8 @@
 import React from 'react';
 import { redirect } from 'next/navigation';
 import { getCurrentAdmin } from '@/lib/auth';
-import { getAdminDashboardData } from '@/lib/admin-data';
-import AdminDashboardClient from '@/components/admin/AdminDashboardClient';
+import prisma from '@/lib/prisma';
+import ResearchManager from '@/components/admin/ResearchManager';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,19 +10,6 @@ export default async function AdminResearchPage() {
   const admin = await getCurrentAdmin();
   if (!admin) redirect('/admin/login');
 
-  const data = await getAdminDashboardData();
-
-  return (
-    <AdminDashboardClient
-      initialDestinations={data.destinations}
-      initialCountries={data.countries}
-      initialTimeline={data.timeline}
-      initialCertificates={data.certificates}
-      initialPublications={data.publications}
-      initialStats={data.stats}
-      initialMessages={data.messages}
-      initialSettings={data.settings}
-      initialTab="publications"
-    />
-  );
+  const rows = await prisma.publication.findMany({ orderBy: [{ year: 'desc' }, { createdAt: 'asc' }] });
+  return <ResearchManager items={JSON.parse(JSON.stringify(rows))} />;
 }
