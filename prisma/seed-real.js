@@ -259,6 +259,19 @@ const certificates = [
   },
 ];
 
+/* ---------------- Publication certificates (one per article) ---------------- */
+// Dates as printed on the certificates; 1 January means "only the year is known".
+const PUBLICATION_CERT_DATES = {
+  1: '2025-02-26', 2: '2024-12-04', 3: '2024-12-08', 4: '2025-01-01', 5: '2025-05-08', 6: '2025-05-08',
+  7: '2025-05-08', 8: '2025-04-22', 9: '2025-04-22', 10: '2025-04-22', 11: '2025-04-22',
+};
+const PUB_PREFIX = {
+  en: 'Publication certificate',
+  uz: 'Nashr sertifikati',
+  ru: 'Сертификат о публикации',
+  tr: 'Yayın sertifikası',
+};
+
 /* ---------------- Globe pins (8 countries) ---------------- */
 const NOTE_GENERIC = {
   en: 'On every trip he strives to study in depth the history, culture, economic model, architecture and customs of the country.',
@@ -363,6 +376,26 @@ async function main() {
   console.log('Seeding certificates…');
   for (const c of certificates) {
     await prisma.certificate.create({ data: { featured: true, ...c } });
+  }
+
+  console.log('Seeding publication certificates…');
+  for (const p of publications) {
+    const n = String(p.n).padStart(2, '0');
+    await prisma.certificate.create({
+      data: {
+        title: `${PUB_PREFIX.en}: ${p.title}`,
+        titleUz: `${PUB_PREFIX.uz}: ${p.title}`,
+        titleRu: `${PUB_PREFIX.ru}: ${p.title}`,
+        titleTr: `${PUB_PREFIX.tr}: ${p.title}`,
+        issuer: p.journal.split(',')[0],
+        issueDate: new Date(PUBLICATION_CERT_DATES[p.n]),
+        imageUrl: `/documents/thumbs/publication-cert-${n}.webp`,
+        credentialUrl: `/documents/certificates/publication-cert-${n}.pdf`,
+        category: 'PUBLICATION',
+        featured: true,
+        order: 100 + p.n,
+      },
+    });
   }
 
   console.log('Seeding globe locations…');

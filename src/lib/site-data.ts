@@ -1,5 +1,5 @@
 import prisma from '@/lib/prisma';
-import { ARTICLES, AWARDS, pick } from '@/content/profile';
+import { ARTICLES, AWARDS, PUBLICATION_AWARDS, pick } from '@/content/profile';
 
 export interface AwardView {
   id: string;
@@ -54,7 +54,7 @@ export async function getAwards(locale: string): Promise<AwardView[]> {
         issuer: r.issuer,
         date: fmt(r.issueDate, locale),
         year: r.issueDate.getFullYear(),
-        kind: ['LANGUAGE', 'OLYMPIAD', 'COMPETITION', 'COURSE'].includes(r.category) ? r.category : 'OTHER',
+        kind: ['LANGUAGE', 'OLYMPIAD', 'COMPETITION', 'COURSE', 'PUBLICATION'].includes(r.category) ? r.category : 'OTHER',
         thumb: r.imageUrl,
         pdf: r.credentialUrl || undefined,
         featured: r.order === 1,
@@ -63,7 +63,7 @@ export async function getAwards(locale: string): Promise<AwardView[]> {
   } catch (e) {
     console.error('getAwards failed, using static content', e);
   }
-  return AWARDS.map((a) => ({
+  return [...AWARDS, ...PUBLICATION_AWARDS].map((a) => ({
     id: a.id,
     title: pick(a.title, locale),
     issuer: pick(a.issuer, locale),

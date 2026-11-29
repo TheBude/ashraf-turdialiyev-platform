@@ -514,7 +514,7 @@ export const TRAVEL_GALLERY: { src: string; caption: L }[] = [
 /* Achievements (awards / documents)                                   */
 /* ------------------------------------------------------------------ */
 
-export type AwardKind = 'LANGUAGE' | 'OLYMPIAD' | 'COMPETITION' | 'COURSE';
+export type AwardKind = 'LANGUAGE' | 'OLYMPIAD' | 'COMPETITION' | 'COURSE' | 'PUBLICATION';
 
 export interface Award {
   id: string;
@@ -660,5 +660,23 @@ export const KIND_LABEL: Record<string, L> = {
   OLYMPIAD: L('Olimpiada', 'Olympiad', 'Олимпиада', 'Olimpiyat'),
   COMPETITION: L('Tanlov', 'Contest', 'Конкурс', 'Yarışma'),
   COURSE: L('Kurs', 'Course', 'Курс', 'Kurs'),
+  PUBLICATION: L('Nashr', 'Publication', 'Публикация', 'Yayın'),
   OTHER: L('Boshqa', 'Other', 'Другое', 'Diğer'),
 };
+
+/** Static fallback: one publication certificate per article (used only if the database is unreachable). */
+export const PUBLICATION_AWARDS: Award[] = ARTICLES.map((a, i) => ({
+  id: `pc${i + 1}`,
+  kind: 'PUBLICATION' as AwardKind,
+  title: L(
+    `Nashr sertifikati: ${a.title}`,
+    `Publication certificate: ${a.title}`,
+    `Сертификат о публикации: ${a.title}`,
+    `Yayın sertifikası: ${a.title}`
+  ),
+  issuer: L(a.journal, a.journal, a.journal, a.journal),
+  date: L(String(a.year), String(a.year), String(a.year), String(a.year)),
+  year: a.year,
+  thumb: a.certificateThumb,
+  pdf: a.certificate,
+}));
