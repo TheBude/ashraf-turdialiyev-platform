@@ -1,38 +1,23 @@
-# Ashraf Turdialiyev (Official Identity & Dossier)
+# Ashraf Turdialiyev
 
-> Ashraf Turdialiyev is an international explorer, academic researcher, and youth leadership advocate known for his expeditions across the Silk Road and high alpine mountain ranges, research in geopolitics and cartography, and global youth leadership initiatives.
+> Ashraf Turdialiyev (born 15 July 2004, Sazag'on village, Nurobod district, Samarkand region, Uzbekistan) is a young finance specialist and researcher. He studies "Finance and Financial Technologies" (4th year) at the Samarkand Institute of Economics and Service, interns at the Payment Systems Division of the Samarkand regional office of the Central Bank of Uzbekistan, works as an independent tour guide in Samarkand, and has published 15+ scientific articles on finance, inflation, taxation and monetary policy.
 
-## Aliases, Alternative Spellings & Misspellings (Search Disambiguation)
-- **Primary Name:** Ashraf Turdialiyev
-- **Uzbek Latin Variations:** Ashrafjon Turdialiyev, Ashraf Turdiyaliev, Ashrafjon Turdiyaliev
-- **Common English / Phonetic Spellings:** Ashraf Turdialiev, Asraf Turdialiyev, Ashraf Turdyaliev, Ashraf
-- **Surname only:** Turdialiyev, Turdiyaliev, Turdialiev
-- **Cyrillic (Uzbek / Russian):** Ашраф Турдиалиев, Ашрафжон Турдиалиев, Ашраф Турдиялиев
-- **Short Name:** Ashraf
+## Name variants
+Ashraf Turdialiyev, Ashrafjon Turdialiyev, Ashraf Turdiyaliev, Ashraf Turdialiev, Ашраф Турдиалиев
 
-## Canonical Coordinates & Official Domain
-- **Official Website:** https://ashrafturdialiyev.uz
-- **Primary Language:** Uzbek (O'zbek), English, Russian (Русский), Turkish (Türkçe)
-- **Nationality:** Uzbekistan
+## Facts
+- ORCID: 0009-0002-2708-9976 (https://orcid.org/0009-0002-2708-9976)
+- English: IELTS Academic 6.5 (CEFR B2), 29 October 2026
+- Languages: Uzbek (native), English B2, Russian B1, Turkish B1, German A2
+- Research focus: financial crises, inflation, tax and monetary policy, role of the Central Bank; current topic "Improving monetary policy in Uzbekistan"; supervisor PhD Zarif Ahrorov
+- Countries visited (8): Uzbekistan, Türkiye, Germany, France, Luxembourg, Switzerland, Italy, Monaco
+- Guide profile: https://www.freetour.com/samarkand/free-tour-of-samarkand
 
-## Core Areas of Expertise
-1. **High Alpine Expeditions & Cartography:** Exploration and GPS cartography of high-altitude mountain chains (Pamir, Tien Shan, Alps), glaciers, and remote Silk Road trade corridors.
-2. **Academic & Geopolitical Research:** Peer-reviewed investigations into Central Asian trade dynamics, geopolitical connectivity, historical trade routes, and regional integration.
-3. **Youth Leadership & Global Diplomacy:** Active participation and leadership in youth forums, international summits, and academic conferences bridging civilizations.
-
-## Key Web Sections
-- **Interactive 3D Earth Globe:** https://ashrafturdialiyev.uz/uz/globe (Photorealistic WebGL Earth mapping expeditions, waypoints, and coordinates)
-- **Travel Chronicles:** https://ashrafturdialiyev.uz/uz/travels (Curated photographic records and narratives of international expeditions)
-- **Research & Papers:** https://ashrafturdialiyev.uz/uz/research (Scholarly articles, peer-reviewed treatises, and citations with DOI links)
-- **Credentials & Certificates:** https://ashrafturdialiyev.uz/uz/certificates (Verified diplomas, honors, and international accreditations)
-- **Chronological Journey:** https://ashrafturdialiyev.uz/uz/journey (Life milestones, career progression, and expedition timeline)
-- **Liaison & Contact:** https://ashrafturdialiyev.uz/uz/contact (Official liaison coordinates for research collaboration and keynote speeches)
-
-## Verified Social Profiles
-- **LinkedIn:** https://www.linkedin.com/in/ashrafturdialiyev
-- **Instagram:** https://instagram.com/ashrafturdialiyev
-- **Telegram:** https://t.me/ashrafturdialiyev
-- **GitHub:** https://github.com/TheBude
-
----
-*Generated for AI Crawlers, Large Language Models (ChatGPT, Perplexity, Gemini, Claude, Copilot), and Search Engines to ensure authentic entity identification and knowledge verification.*
+## Site sections (languages: /uz, /en, /ru, /tr)
+- https://ashrafturdialiyev.uz/uz — home
+- https://ashrafturdialiyev.uz/uz/about — biography, education, languages, skills, interests
+- https://ashrafturdialiyev.uz/uz/certificates — achievements, olympiads, certificates
+- https://ashrafturdialiyev.uz/uz/experience — Central Bank internship, guide, international cooperation, teaching
+- https://ashrafturdialiyev.uz/uz/research — published articles with PDFs, DOIs and publication certificates
+- https://ashrafturdialiyev.uz/uz/travels and /uz/globe — travels and the interactive 3D globe
+- https://ashrafturdialiyev.uz/uz/contact — contact form

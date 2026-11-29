@@ -2,93 +2,46 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import AuroraBackground from '@/components/ui/AuroraBackground';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { Language } from '@/lib/translations';
+
+const NAME_VARIANTS = [
+  'Ashraf Turdialiyev',
+  'Ashraf',
+  'Turdialiyev',
+  'Ashrafjon Turdialiyev',
+  'Ashraf Turdiyaliev',
+  'Ashraf Turdialiev',
+  'Ашраф Турдиалиев',
+];
 
 const META_TRANSLATIONS: Record<
   string,
   { title: string; description: string; keywords: string[] }
 > = {
   uz: {
-    title: 'Ashraf Turdialiyev — Xalqaro Sayohat va Ilmiy Tadqiqot Platformasi',
+    title: 'Ashraf Turdialiyev — Moliya mutaxassisi va tadqiqotchi',
     description:
-      'Ashraf Turdialiyev (Ashraf Turdiyaliev / Ашраф Турдиалиев) rasmiy portali: 3D yer globusi, ilmiy maqolalar, xalqaro sayohatlar va sertifikatlar arxivi.',
-    keywords: [
-      'Ashraf Turdialiyev',
-      'Ashraf',
-      'Turdialiyev',
-      'Ashrafjon Turdialiyev',
-      'Ashraf Turdiyaliev',
-      'Ashraf Turdialiev',
-      'Asraf Turdialiyev',
-      'Ашраф Турдиалиев',
-      'Ашрафжон',
-      'Турдиалиев',
-      'Sayohatchi',
-      'Tadqiqotchi',
-      'Olim',
-      'O‘zbekiston',
-      '3D Globus',
-      'Ipak Yo‘li',
-    ],
+      'Ashraf Turdialiyev — moliya, monetar siyosat va iqtisodiy tahlil yo‘nalishidagi yosh tadqiqotchi: 15 dan ortiq ilmiy maqola, IELTS 6.5, Markaziy bank amaliyoti, xalqaro sayohatlar va 3D globus.',
+    keywords: [...NAME_VARIANTS, 'moliya', 'monetar siyosat', 'iqtisodiy tahlil', 'tadqiqotchi', 'Samarqand', 'Markaziy bank', 'ilmiy maqolalar'],
   },
   en: {
-    title: 'Ashraf Turdialiyev — Global Explorer & Academic Scholar',
+    title: 'Ashraf Turdialiyev — Finance Specialist & Researcher',
     description:
-      'Official personal brand platform of Ashraf Turdialiyev: interactive 3D Earth globe, expeditions chronicle, scholarly research, and executive appointments.',
-    keywords: [
-      'Ashraf Turdialiyev',
-      'Ashraf',
-      'Turdialiyev',
-      'Ashraf Turdialiev',
-      'Ashraf Turdiyaliev',
-      'Ashrafjon Turdialiyev',
-      'Asraf Turdialiyev',
-      'Ашраф Турдиалиев',
-      'Global Explorer',
-      'Academic Scholar',
-      'Central Asia Geopolitics',
-      'Silk Road',
-      '3D Earth Globe',
-    ],
+      'Ashraf Turdialiyev — young researcher in finance, monetary policy and economic analysis from Samarkand: 15+ scientific articles, IELTS 6.5, Central Bank internship, international travel and an interactive 3D globe.',
+    keywords: [...NAME_VARIANTS, 'finance', 'monetary policy', 'economic analysis', 'researcher', 'Samarkand', 'Central Bank of Uzbekistan', 'IELTS'],
   },
   ru: {
-    title: 'Ашраф Турдиалиев — Международный исследователь и ученый',
+    title: 'Ашраф Турдиалиев — специалист по финансам и исследователь',
     description:
-      'Официальная персональная платформа Ашрафа Турдиалиева: 3D интерактивный глобус, научные публикации, хроника экспедиций и сертификаты.',
-    keywords: [
-      'Ашраф Турдиалиев',
-      'Ашраф',
-      'Турдиалиев',
-      'Ашрафжон Турдиалиев',
-      'Ашраф Турдиялиев',
-      'Ashraf Turdialiyev',
-      'Ashraf',
-      'Turdialiyev',
-      'Исследователь',
-      'Ученый',
-      'Шелковый путь',
-      'Геополитика',
-      '3D Глобус',
-    ],
+      'Ашраф Турдиалиев — молодой исследователь в области финансов, монетарной политики и экономического анализа из Самарканда: более 15 научных статей, IELTS 6.5, стажировка в Центральном банке, путешествия и 3D-глобус.',
+    keywords: [...NAME_VARIANTS, 'финансы', 'монетарная политика', 'экономический анализ', 'исследователь', 'Самарканд', 'Центральный банк Узбекистана'],
   },
   tr: {
-    title: 'Ashraf Turdialiyev — Uluslararası Gezgin ve Akademik Araştırmacı',
+    title: 'Ashraf Turdialiyev — Finans Uzmanı ve Araştırmacı',
     description:
-      'Ashraf Turdialiyev resmi kişisel platformu: 3D etkileşimli dünya küresi, bilimsel yayınlar, keşif günlükleri ve sertifikalar.',
-    keywords: [
-      'Ashraf Turdialiyev',
-      'Ashraf',
-      'Turdialiyev',
-      'Ashraf Turdiyaliev',
-      'Ашраф Турдиалиев',
-      'Uluslararası Gezgin',
-      'Akademik Araştırmacı',
-      'İpek Yolu',
-      'Orta Asya',
-      '3D Küre',
-    ],
+      'Ashraf Turdialiyev — Semerkant’lı, finans, para politikası ve ekonomik analiz alanında genç araştırmacı: 15’ten fazla bilimsel makale, IELTS 6.5, Merkez Bankası stajı, uluslararası seyahatler ve 3D küre.',
+    keywords: [...NAME_VARIANTS, 'finans', 'para politikası', 'ekonomik analiz', 'araştırmacı', 'Semerkant', 'Özbekistan Merkez Bankası'],
   },
 };
 
@@ -150,14 +103,10 @@ export default async function LocaleLayout({
 
   return (
     <LanguageProvider initialLocale={activeLocale}>
-      <div className="min-h-screen bg-[#F4F5F7] dark:bg-[#0B0F19] text-[#101827] dark:text-[#F4F5F7] flex flex-col justify-between selection:bg-[#B99A5B] selection:text-black transition-colors duration-300 relative">
-        <AuroraBackground className="min-h-screen flex flex-col justify-between" intensity="normal">
-          <Header />
-          <main className="flex-1 pt-24 sm:pt-28 relative z-10">
-            {children}
-          </main>
-          <Footer />
-        </AuroraBackground>
+      <div className="min-h-screen bg-ink text-fg flex flex-col overflow-x-clip selection:bg-turq selection:text-ink">
+        <Header />
+        <main className="flex-1 relative z-10">{children}</main>
+        <Footer />
       </div>
     </LanguageProvider>
   );

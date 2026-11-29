@@ -28,7 +28,7 @@ export default function ThemeSwitcher({ compact = false }: ThemeSwitcherProps) {
       <button
         onClick={toggleTheme}
         aria-label={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}
-        className="relative w-9 h-9 rounded-xl flex items-center justify-center liquid-glass-subtle text-slate-700 dark:text-slate-200 hover:text-[#B99A5B] dark:hover:text-[#B99A5B] transition-all group"
+        className="relative w-9 h-9 rounded-full flex items-center justify-center border border-line/15 text-fg hover:border-turq transition-all group"
         title={`Current: ${resolvedTheme === 'dark' ? 'Dark' : 'Light'} Mode`}
       >
         <span className="sr-only">Toggle theme</span>

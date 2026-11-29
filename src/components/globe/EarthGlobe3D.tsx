@@ -77,10 +77,10 @@ export default function EarthGlobe3D({
   const isTr = (lang || currentLocale) === 'tr';
 
   const globeI18n = {
-    expeditions: isUz ? 'Ekspeditsiyalar' : isRu ? 'Экспедиции' : isTr ? 'Seferler' : 'Expeditions',
+    expeditions: isUz ? 'Davlatlar' : isRu ? 'Страны' : isTr ? 'Ülkeler' : 'Countries',
     closeList: isUz ? 'Yopish' : isRu ? 'Закрыть' : isTr ? 'Kapat' : 'Close List',
     reCenter: isUz ? 'Markazga qaytarish' : isRu ? 'По центру' : isTr ? 'Yeniden ortala' : 'Re-center',
-    expeditionIndex: isUz ? 'Ekspeditsiyalar Indeksi' : isRu ? 'Индекс Экспедиций' : isTr ? 'Keşif Dizini' : 'Expeditions Index',
+    expeditionIndex: isUz ? 'Tashrif buyurilgan davlatlar' : isRu ? 'Посещённые страны' : isTr ? 'Ziyaret edilen ülkeler' : 'Countries visited',
     searchPlaceholder: isUz ? 'Shahar yoki davlat bo‘yicha izlash...' : isRu ? 'Поиск страны или города...' : isTr ? 'Ülke veya şehir ara...' : 'Search country or city...',
     noLocations: isUz ? 'Mos keluvchi manzillar topilmadi' : isRu ? 'Локации не найдены' : isTr ? 'Konum bulunamadı' : 'No locations match query',
     all: isUz ? 'Barchasi' : isRu ? 'Все' : isTr ? 'Tümü' : 'ALL',
@@ -133,8 +133,8 @@ export default function EarthGlobe3D({
   // Interaction tracking
   const isDragging = useRef(false);
   const previousMousePosition = useRef({ x: 0, y: 0 });
-  const targetRotation = useRef({ x: 0.3, y: -1.2 });
-  const currentRotation = useRef({ x: 0.3, y: -1.2 });
+  const targetRotation = useRef({ x: 0.73, y: -2.27 });
+  const currentRotation = useRef({ x: 0.73, y: -2.27 });
   const targetCameraDistance = useRef(12);
   const currentCameraDistance = useRef(12);
 
@@ -173,13 +173,13 @@ export default function EarthGlobe3D({
     const theta = (loc.longitude + 180) * (Math.PI / 180);
 
     // Desired rotation of the globeGroup
-    targetRotation.current.x = phi - Math.PI / 2;
+    targetRotation.current.x = Math.PI / 2 - phi;
     targetRotation.current.y = -theta + Math.PI / 2;
     targetCameraDistance.current = 8.5; // smooth zoom in
   };
 
   const resetView = () => {
-    targetRotation.current = { x: 0.3, y: -1.2 };
+    targetRotation.current = { x: 0.73, y: -2.27 };
     targetCameraDistance.current = 12;
     setIsAutoRotating(true);
     setActiveLocation(null);
@@ -585,7 +585,7 @@ export default function EarthGlobe3D({
       markerRoot.lookAt(pos.clone().multiplyScalar(2));
 
       // Pin core
-      const pinGeom = new THREE.SphereGeometry(0.12, 16, 16);
+      const pinGeom = new THREE.SphereGeometry(0.065, 16, 16);
       const isFeatured = loc.featured;
       const pinColor = isFeatured ? 0xb99a5b : 0x17243a;
       const pinMat = new THREE.MeshBasicMaterial({ color: pinColor });
@@ -593,7 +593,7 @@ export default function EarthGlobe3D({
       markerRoot.add(pinMesh);
 
       // Outer glow pulse ring
-      const ringGeom = new THREE.RingGeometry(0.18, 0.26, 32);
+      const ringGeom = new THREE.RingGeometry(0.1, 0.14, 32);
       const ringMat = new THREE.MeshBasicMaterial({
         color: 0xb99a5b,
         side: THREE.DoubleSide,
@@ -763,7 +763,7 @@ export default function EarthGlobe3D({
           <div>
             <div className="flex items-center justify-between mb-3.5">
               <span className="px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase bg-[#B99A5B]/15 text-[#B99A5B] border border-[#B99A5B]/30">
-                {activeLocation.category}
+                {activeLocation.countryCode}
               </span>
               <button
                 onClick={() => setActiveLocation(null)}
@@ -796,8 +796,6 @@ export default function EarthGlobe3D({
 
             <div className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400 mb-3 font-medium">
               <span>📍 {activeLocation.city ? `${activeLocation.city}, ` : ''}{activeLocation.country}</span>
-              <span>•</span>
-              <span>{new Date(activeLocation.visitDate).getFullYear()}</span>
             </div>
 
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
@@ -813,7 +811,7 @@ export default function EarthGlobe3D({
 
           <div className="mt-4 pt-4 border-t border-slate-200/60 dark:border-white/10 flex items-center justify-between">
             <span className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">
-              Ashraf Turdialiyev Expedition
+              Ashraf Turdialiyev
             </span>
             <button
               onClick={() => focusOnLocation(activeLocation)}
@@ -848,23 +846,6 @@ export default function EarthGlobe3D({
             className="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/10 text-white placeholder-white/40 text-xs mb-3 focus:outline-none focus:border-gold"
           />
 
-          {/* Category Filter Pills */}
-          <div className="flex space-x-1.5 overflow-x-auto pb-2 mb-3 scrollbar-none text-[10px]">
-            {['ALL', 'EXPEDITION', 'ALPINE', 'CULTURAL', 'SCHOLARLY'].map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setFilterCategory(cat)}
-                className={`px-2.5 py-1 rounded-lg whitespace-nowrap transition ${
-                  filterCategory === cat
-                    ? 'bg-gold text-navy font-bold'
-                    : 'bg-white/10 text-white/70 hover:bg-white/20'
-                }`}
-              >
-                {cat === 'ALL' ? globeI18n.all : cat}
-              </button>
-            ))}
-          </div>
-
           {/* List items */}
           <div className="flex-1 overflow-y-auto space-y-2 pr-1">
             {filteredLocations.length === 0 ? (
@@ -885,7 +866,7 @@ export default function EarthGlobe3D({
                       {getLocalized(loc, 'title')}
                     </span>
                     <span className="text-[10px] font-mono text-gold">
-                      {new Date(loc.visitDate).getFullYear()}
+                      {loc.countryCode}
                     </span>
                   </div>
                   <p className="text-[11px] text-white/60 truncate">

@@ -1,20 +1,24 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { Manrope, Unbounded } from 'next/font/google';
 import { Toaster } from 'sonner';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import StructuredData from '@/components/seo/StructuredData';
+
+const manrope = Manrope({ subsets: ['latin', 'latin-ext', 'cyrillic'], variable: '--font-body', display: 'swap' });
+const unbounded = Unbounded({ subsets: ['latin', 'latin-ext', 'cyrillic'], variable: '--font-display', display: 'swap', weight: ['400', '500', '600', '700'] });
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://ashrafturdialiyev.uz';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Ashraf Turdialiyev | Official Personal Brand Platform',
+    default: 'Ashraf Turdialiyev | Finance Specialist & Researcher',
     template: '%s | Ashraf Turdialiyev',
   },
   description:
-    'Official personal brand platform of Ashraf Turdialiyev (Ashraf Turdiyaliev / Ашраф Турдиалиев): international explorer, academic researcher, and youth leadership advocate connecting civilizations, science, and the future.',
+    'Official personal brand platform of Ashraf Turdialiyev (Ashraf Turdiyaliev / Ашраф Турдиалиев): young researcher in finance, monetary policy and economic analysis from Samarkand, Uzbekistan.',
   keywords: [
     // Exact and single-word keywords
     'Ashraf Turdialiyev',
@@ -35,14 +39,8 @@ export const metadata: Metadata = {
     'Ашраф',
     'Турдиалиев',
     // Topical & Professional Keywords
-    'Ashraf Explorer',
-    'Ashraf Researcher',
-    'Silk Road Explorer',
-    'Central Asia Geopolitics',
-    '3D Earth Globe',
-    'High Alpine Expeditions',
-    'Pamir Tien Shan Alps',
-    'Youth Leadership Envoy',
+    'Finance researcher Uzbekistan',
+    'Samarkand',
     'Ashraf Turdialiyev Portfolio',
     'Ashraf Turdialiyev Official Website',
   ],
@@ -64,9 +62,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Ashraf Turdialiyev | Official Personal Brand Platform',
+    title: 'Ashraf Turdialiyev | Finance Specialist & Researcher',
     description:
-      'Official personal brand platform of Ashraf Turdialiyev (Ashraf Turdiyaliev / Ашраф Турдиалиев): international explorer, academic researcher, and youth leadership advocate.',
+      'Official personal brand platform of Ashraf Turdialiyev (Ashraf Turdiyaliev / Ашраф Турдиалиев): young researcher in finance, monetary policy and economic analysis from Samarkand, Uzbekistan.',
     url: siteUrl,
     type: 'profile',
     firstName: 'Ashraf',
@@ -81,17 +79,17 @@ export const metadata: Metadata = {
         url: '/images/ashraf-turdialiyev-avatar.jpg',
         width: 1200,
         height: 630,
-        alt: 'Ashraf Turdialiyev — Global Explorer & Academic Scholar',
+        alt: 'Ashraf Turdialiyev — Finance Specialist & Researcher',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ashraf Turdialiyev | Official Personal Brand Platform',
+    title: 'Ashraf Turdialiyev | Finance Specialist & Researcher',
     description:
-      'International explorer, academic researcher, and youth leadership advocate connecting civilizations, science, and the future.',
+      'Young researcher in finance, monetary policy and economic analysis from Samarkand, Uzbekistan.',
     images: ['/images/ashraf-turdialiyev-avatar.jpg'],
-    creator: '@ashrafturdialiyev',
+    
   },
   robots: {
     index: true,
@@ -135,12 +133,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className={`dark scroll-smooth ${manrope.variable} ${unbounded.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <StructuredData />
       </head>
-      <body className="min-h-screen bg-[#F4F5F7] dark:bg-[#0B0F19] text-[#101827] dark:text-[#F4F5F7] antialiased selection:bg-[#B99A5B] selection:text-black transition-colors duration-300">
+      <body className="grain min-h-screen bg-ink text-fg font-body antialiased selection:bg-turq selection:text-ink transition-colors duration-300">
         <ThemeProvider>
           <LanguageProvider>
             {children}

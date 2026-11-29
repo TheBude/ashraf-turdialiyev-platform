@@ -32,41 +32,37 @@ export default function StructuredData({
       'Турдиалиев',
     ],
     description:
-      'Ashraf Turdialiyev — international explorer, academic researcher, and youth leadership advocate specializing in geopolitics, high alpine expeditions, cartography, and Silk Road civilizations.',
+      'Ashraf Turdialiyev — young finance specialist and researcher from Samarkand, Uzbekistan. Fields: finance, monetary policy, economic analysis, international cooperation, historical-cultural tourism. 15+ scientific articles; IELTS 6.5; Central Bank of Uzbekistan internship.',
     url: cleanUrl,
     image: `${cleanUrl}/images/ashraf-turdialiyev-avatar.jpg`,
     gender: 'https://schema.org/Male',
+    birthDate: '2004-07-15',
+    birthPlace: { '@type': 'Place', name: 'Sazag‘on, Nurobod district, Samarkand region, Uzbekistan' },
     nationality: {
       '@type': 'Country',
       name: 'Uzbekistan',
     },
-    jobTitle: [
-      'Academic Researcher',
-      'International Explorer',
-      'Youth Leadership Advocate',
-      'Global Thinker',
-      'Public Envoy',
+    jobTitle: ['Finance student & researcher', 'Independent tour guide (Samarkand)'],
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Samarkand Institute of Economics and Service' },
     ],
-    knowsLanguage: ['uz', 'en', 'ru', 'tr'],
+    knowsLanguage: ['uz', 'en', 'ru', 'tr', 'de'],
     knowsAbout: [
-      'Geopolitics',
-      'Central Asian Studies',
-      'Silk Road History',
-      'High Alpine Expeditions',
-      'Youth Diplomacy & Leadership',
-      'Academic Research & Publications',
-      '3D Cartography & Planetary Visualization',
+      'Finance',
+      'Monetary policy',
+      'Economic analysis',
+      'Inflation',
+      'Taxation',
+      'Central banking',
+      'Islamic finance',
+      'International cooperation',
+      'Historical and cultural tourism',
     ],
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': cleanUrl,
     },
-    sameAs: [
-      'https://www.linkedin.com/in/ashrafturdialiyev',
-      'https://instagram.com/ashrafturdialiyev',
-      'https://t.me/ashrafturdialiyev',
-      'https://github.com/TheBude',
-    ],
+    sameAs: ['https://orcid.org/0009-0002-2708-9976'],
   };
 
   const websiteSchema = {
@@ -84,7 +80,7 @@ export default function StructuredData({
       'Ashraf Turdialiyev Platform',
     ],
     description:
-      'Official personal brand platform of Ashraf Turdialiyev: interactive 3D Earth globe, field expeditions chronicle, peer-reviewed research papers, and verified credentials vault.',
+      'Personal website of Ashraf Turdialiyev: profile, achievements and certificates, research articles, professional experience, travel and an interactive 3D globe.',
     publisher: {
       '@id': `${cleanUrl}/#person`,
     },
@@ -96,9 +92,9 @@ export default function StructuredData({
     '@type': 'ProfilePage',
     '@id': `${cleanUrl}/#profilepage`,
     url: cleanUrl,
-    name: 'Ashraf Turdialiyev — Official Digital Identity, Research & Expeditions',
+    name: 'Ashraf Turdialiyev — Finance Specialist & Researcher',
     description:
-      'The verified primary web entity and comprehensive dossier of Ashraf Turdialiyev.',
+      'Profile, achievements, research and travel of Ashraf Turdialiyev.',
     mainEntity: {
       '@id': `${cleanUrl}/#person`,
     },

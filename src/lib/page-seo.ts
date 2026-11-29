@@ -14,12 +14,10 @@ const OG_LOCALE: Record<Locale, string> = {
 
 export type PageKey =
   | 'about'
-  | 'audience'
   | 'certificates'
   | 'contact'
   | 'experience'
   | 'globe'
-  | 'journey'
   | 'research'
   | 'travels';
 
@@ -29,202 +27,46 @@ type Copy = { title: string; description: string };
 // appends " | Ashraf Turdialiyev" automatically.
 const PAGE_COPY: Record<PageKey, Record<Locale, Copy>> = {
   about: {
-    uz: {
-      title: 'Biografiya va Ilmiy Faoliyat',
-      description:
-        "Ashraf Turdialiyevning tarjimai holi, ilmiy diplomatiya yo'nalishidagi faoliyati va xalqaro tajribasi haqida ma'lumot.",
-    },
-    en: {
-      title: 'Biography and Academic Work',
-      description:
-        "Biography of Ashraf Turdialiyev: his background, academic work in science diplomacy and international experience.",
-    },
-    ru: {
-      title: 'Биография и научная деятельность',
-      description:
-        'Биография Ашрафа Турдиалиева: его путь, научная деятельность в области научной дипломатии и международный опыт.',
-    },
-    tr: {
-      title: 'Biyografi ve Akademik Çalışmalar',
-      description:
-        "Ashraf Turdialiyev'in biyografisi, bilim diplomasisi alanındaki akademik çalışmaları ve uluslararası deneyimi.",
-    },
-  },
-  audience: {
-    uz: {
-      title: 'Auditoriya va Global Qamrov',
-      description:
-        "Ashraf Turdialiyev platformasining auditoriyasi, global qamrovi va ko'rsatkichlari haqida statistik ma'lumotlar.",
-    },
-    en: {
-      title: 'Audience and Global Reach',
-      description:
-        "Statistics on the audience, global reach and key figures of Ashraf Turdialiyev's platform.",
-    },
-    ru: {
-      title: 'Аудитория и глобальный охват',
-      description:
-        'Статистика аудитории, глобального охвата и ключевых показателей платформы Ашрафа Турдиалиева.',
-    },
-    tr: {
-      title: 'Kitle ve Küresel Erişim',
-      description:
-        "Ashraf Turdialiyev platformunun kitlesi, küresel erişimi ve temel göstergeleri hakkında istatistikler.",
-    },
+    uz: { title: 'Men haqimda: ta’lim, ko‘nikmalar, qiziqishlar', description: 'Ashraf Turdialiyevning tarjimai holi: Samarqand iqtisodiyot va servis instituti, til bilish darajasi (IELTS 6.5), ko‘nikmalar va qiziqishlar.' },
+    en: { title: 'About: education, skills and interests', description: 'Biography of Ashraf Turdialiyev: Samarkand Institute of Economics and Service, language levels (IELTS 6.5), skills and interests.' },
+    ru: { title: 'Обо мне: образование, навыки, интересы', description: 'Биография Ашрафа Турдиалиева: Самаркандский институт экономики и сервиса, уровень языков (IELTS 6.5), навыки и интересы.' },
+    tr: { title: 'Hakkımda: eğitim, beceriler ve ilgi alanları', description: 'Ashraf Turdialiyev’in biyografisi: Semerkant Ekonomi ve Hizmet Enstitüsü, dil seviyeleri (IELTS 6.5), beceriler ve ilgi alanları.' },
   },
   certificates: {
-    uz: {
-      title: 'Sertifikatlar va Malaka Hujjatlari',
-      description:
-        "Ashraf Turdialiyevning sertifikatlari, malaka hujjatlari va ta'lim yutuqlari arxivi.",
-    },
-    en: {
-      title: 'Certificates and Qualifications',
-      description:
-        "Archive of Ashraf Turdialiyev's certificates, qualifications and educational achievements.",
-    },
-    ru: {
-      title: 'Сертификаты и квалификации',
-      description:
-        'Архив сертификатов, квалификационных документов и образовательных достижений Ашрафа Турдиалиева.',
-    },
-    tr: {
-      title: 'Sertifikalar ve Nitelikler',
-      description:
-        "Ashraf Turdialiyev'in sertifikaları, nitelik belgeleri ve eğitim başarılarının arşivi.",
-    },
-  },
-  contact: {
-    uz: {
-      title: "Bog'lanish va Takliflar",
-      description:
-        "Ashraf Turdialiyev bilan bog'laning: hamkorlik, rasmiy takliflar va savollar uchun xabar yuboring.",
-    },
-    en: {
-      title: 'Contact and Proposals',
-      description:
-        'Get in touch with Ashraf Turdialiyev: send a message for collaboration, official proposals and questions.',
-    },
-    ru: {
-      title: 'Контакты и предложения',
-      description:
-        'Свяжитесь с Ашрафом Турдиалиевым: сообщения по вопросам сотрудничества, официальных предложений и другим вопросам.',
-    },
-    tr: {
-      title: 'İletişim ve Teklifler',
-      description:
-        "Ashraf Turdialiyev ile iletişime geçin: iş birliği, resmi teklifler ve sorular için mesaj gönderin.",
-    },
+    uz: { title: 'Yutuqlar va sertifikatlar', description: 'IELTS 6.5, moliya olimpiadasida 1-o‘rin, Zakovat-QUIZ, Coursera va boshqa diplom va sertifikatlar.' },
+    en: { title: 'Achievements and certificates', description: 'IELTS 6.5, 1st place in a finance olympiad, Zakovat-QUIZ, Coursera and other diplomas and certificates.' },
+    ru: { title: 'Достижения и сертификаты', description: 'IELTS 6.5, 1 место на олимпиаде по финансам, Zakovat-QUIZ, Coursera и другие дипломы и сертификаты.' },
+    tr: { title: 'Başarılar ve sertifikalar', description: 'IELTS 6.5, finans olimpiyatında 1. lik, Zakovat-QUIZ, Coursera ve diğer diploma ve sertifikalar.' },
   },
   experience: {
-    uz: {
-      title: 'Tajriba va Lavozimlar',
-      description:
-        "Ashraf Turdialiyevning kasbiy tajribasi, egallagan lavozimlari va faoliyat yo'nalishlari.",
-    },
-    en: {
-      title: 'Experience and Positions',
-      description:
-        "Ashraf Turdialiyev's professional experience, positions held and areas of activity.",
-    },
-    ru: {
-      title: 'Опыт и должности',
-      description:
-        'Профессиональный опыт Ашрафа Турдиалиева, занимаемые должности и направления деятельности.',
-    },
-    tr: {
-      title: 'Deneyim ve Görevler',
-      description:
-        "Ashraf Turdialiyev'in mesleki deneyimi, üstlendiği görevler ve faaliyet alanları.",
-    },
-  },
-  globe: {
-    uz: {
-      title: 'Interaktiv 3D Yer Shari',
-      description:
-        "Ashraf Turdialiyev tashrif buyurgan davlatlar va shaharlarni interaktiv 3D yer sharida ko'ring.",
-    },
-    en: {
-      title: 'Interactive 3D Globe',
-      description:
-        'Explore the countries and cities visited by Ashraf Turdialiyev on an interactive 3D globe.',
-    },
-    ru: {
-      title: 'Интерактивный 3D-глобус',
-      description:
-        'Изучайте страны и города, которые посетил Ашраф Турдиалиев, на интерактивном 3D-глобусе.',
-    },
-    tr: {
-      title: 'Etkileşimli 3D Dünya Küresi',
-      description:
-        "Ashraf Turdialiyev'in ziyaret ettiği ülkeleri ve şehirleri etkileşimli 3D dünya küresinde keşfedin.",
-    },
-  },
-  journey: {
-    uz: {
-      title: "Hayot Yo'li va Bosqichlar",
-      description:
-        "Ashraf Turdialiyevning hayot yo'li, muhim bosqichlari va yutuqlari xronologiyasi.",
-    },
-    en: {
-      title: 'Life Journey and Milestones',
-      description:
-        "A timeline of Ashraf Turdialiyev's life journey, key milestones and achievements.",
-    },
-    ru: {
-      title: 'Жизненный путь и этапы',
-      description:
-        'Хронология жизненного пути, ключевых этапов и достижений Ашрафа Турдиалиева.',
-    },
-    tr: {
-      title: 'Yaşam Yolculuğu ve Kilometre Taşları',
-      description:
-        "Ashraf Turdialiyev'in yaşam yolculuğu, önemli aşamaları ve başarılarının zaman çizelgesi.",
-    },
+    uz: { title: 'Kasbiy faoliyat va tajriba', description: 'Markaziy bank Samarqand boshqarmasida amaliyot, Samarqandda mustaqil gid, xalqaro hamkorlik bo‘limi va ta’lim markazidagi tajriba.' },
+    en: { title: 'Professional experience', description: 'Internship at the Central Bank’s Samarkand office, independent guide in Samarkand, international cooperation department and teaching experience.' },
+    ru: { title: 'Профессиональный опыт', description: 'Стажировка в Самаркандском управлении Центрального банка, независимый гид в Самарканде, отдел международного сотрудничества и преподавание.' },
+    tr: { title: 'Mesleki deneyim', description: 'Merkez Bankası Semerkant müdürlüğünde staj, Semerkant’ta bağımsız rehberlik, uluslararası iş birliği bölümü ve eğitmenlik deneyimi.' },
   },
   research: {
-    uz: {
-      title: 'Ilmiy Tadqiqotlar va Nashrlar',
-      description:
-        "Ashraf Turdialiyevning ilmiy tadqiqotlari, maqolalari va nashrlari ro'yxati.",
-    },
-    en: {
-      title: 'Research and Publications',
-      description:
-        "A list of Ashraf Turdialiyev's research, articles and publications.",
-    },
-    ru: {
-      title: 'Научные исследования и публикации',
-      description:
-        'Список научных исследований, статей и публикаций Ашрафа Турдиалиева.',
-    },
-    tr: {
-      title: 'Araştırmalar ve Yayınlar',
-      description:
-        "Ashraf Turdialiyev'in araştırmaları, makaleleri ve yayınlarının listesi.",
-    },
+    uz: { title: 'Ilmiy maqolalar va tadqiqotlar', description: 'Moliya, inflyatsiya, soliq va monetar siyosat bo‘yicha 15 dan ortiq ilmiy maqola. PDF, DOI va nashr sertifikatlari.' },
+    en: { title: 'Research articles', description: 'More than 15 scientific articles on finance, inflation, taxation and monetary policy, with PDFs, DOIs and publication certificates.' },
+    ru: { title: 'Научные статьи', description: 'Более 15 научных статей по финансам, инфляции, налогам и монетарной политике: PDF, DOI и сертификаты публикаций.' },
+    tr: { title: 'Bilimsel makaleler', description: 'Finans, enflasyon, vergi ve para politikası üzerine 15’ten fazla bilimsel makale; PDF, DOI ve yayın sertifikaları.' },
   },
   travels: {
-    uz: {
-      title: 'Sayohat Ekspeditsiyalari',
-      description:
-        "Ashraf Turdialiyevning xalqaro sayohatlari va ekspeditsiyalari: fotosuratlar, hikoyalar va tadqiqot yozuvlari.",
-    },
-    en: {
-      title: 'Travel Expeditions',
-      description:
-        "Ashraf Turdialiyev's international travels and expeditions: photographs, stories and field notes.",
-    },
-    ru: {
-      title: 'Путевые экспедиции',
-      description:
-        'Международные путешествия и экспедиции Ашрафа Турдиалиева: фотографии, истории и полевые заметки.',
-    },
-    tr: {
-      title: 'Seyahat Seferleri',
-      description:
-        "Ashraf Turdialiyev'in uluslararası seyahatleri ve seferleri: fotoğraflar, hikâyeler ve saha notları.",
-    },
+    uz: { title: 'Xalqaro sayohatlar', description: 'Ashraf Turdialiyev bo‘lgan 8 ta davlat: O‘zbekiston, Turkiya, Germaniya, Fransiya, Lyuksemburg, Shveysariya, Italiya va Monako.' },
+    en: { title: 'International travel', description: 'The 8 countries Ashraf Turdialiyev has visited: Uzbekistan, Türkiye, Germany, France, Luxembourg, Switzerland, Italy and Monaco.' },
+    ru: { title: 'Международные путешествия', description: '8 стран, где побывал Ашраф Турдиалиев: Узбекистан, Турция, Германия, Франция, Люксембург, Швейцария, Италия и Монако.' },
+    tr: { title: 'Uluslararası seyahatler', description: 'Ashraf Turdialiyev’in bulunduğu 8 ülke: Özbekistan, Türkiye, Almanya, Fransa, Lüksemburg, İsviçre, İtalya ve Monako.' },
+  },
+  globe: {
+    uz: { title: 'Interaktiv 3D globus', description: 'Tashrif buyurilgan 8 davlatni ko‘rsatuvchi interaktiv 3D Yer shari.' },
+    en: { title: 'Interactive 3D globe', description: 'An interactive 3D Earth globe showing the 8 countries visited.' },
+    ru: { title: 'Интерактивный 3D-глобус', description: 'Интерактивный 3D-глобус с 8 посещёнными странами.' },
+    tr: { title: 'Etkileşimli 3D küre', description: 'Ziyaret edilen 8 ülkeyi gösteren etkileşimli 3D Dünya küresi.' },
+  },
+  contact: {
+    uz: { title: 'Aloqa', description: 'Hamkorlik, ilmiy muloqot yoki savollar uchun Ashraf Turdialiyevga xabar yuboring.' },
+    en: { title: 'Contact', description: 'Send a message to Ashraf Turdialiyev about collaboration, research or questions.' },
+    ru: { title: 'Контакты', description: 'Напишите Ашрафу Турдиалиеву по вопросам сотрудничества, науки и других вопросов.' },
+    tr: { title: 'İletişim', description: 'İş birliği, bilimsel diyalog veya sorular için Ashraf Turdialiyev’e mesaj gönderin.' },
   },
 };
 
@@ -285,22 +127,4 @@ export function buildPageMetadata(locale: string, page: PageKey): Metadata {
 /** Home page: keeps the layout's default title, only fixes canonical/hreflang. */
 export function buildHomeMetadata(locale: string): Metadata {
   return { alternates: localizedAlternates(locale, '') };
-}
-
-/** Metadata for a single destination story page. */
-export function buildDestinationMetadata(
-  locale: string,
-  slug: string,
-  title: string,
-  description: string,
-  image?: string
-): Metadata {
-  const loc = normalizeLocale(locale);
-  const desc = description.length > 160 ? `${description.slice(0, 157).trimEnd()}...` : description;
-  return {
-    title,
-    description: desc,
-    alternates: localizedAlternates(loc, `travels/${slug}`),
-    ...socialMeta(loc, `travels/${slug}`, title, desc, image, 'article'),
-  };
 }

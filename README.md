@@ -104,3 +104,11 @@ node scripts/verify-all-workflows.js
 ## 📄 License
 
 All rights reserved © 2026 Ashraf Turdialiyev.
+
+---
+
+## Content update (Samarkand redesign)
+
+- Profile text (about, education, experience, research focus, languages, skills, interests, travel) lives in `src/content/profile.ts` — Uzbek copied verbatim from `Ashraf_Turdialiyev_Veb_Sayt_Malumotlari.docx`, with en / ru / tr translations.
+- Publications, certificates/awards and globe pins are stored in the database. `node prisma/seed-real.js` replaces the old demo rows with the real ones (it is idempotent; users, messages, settings and media are untouched). A backup of the old demo rows is kept (git-ignored) in `prisma/backups/`.
+- Documents: `public/documents/{articles,certificates,awards}` (PDF) and `public/documents/thumbs` (WebP previews); photos in `public/images/profile`.

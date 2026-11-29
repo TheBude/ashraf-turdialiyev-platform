@@ -9,6 +9,14 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        ink: "rgb(var(--c-bg) / <alpha-value>)",
+        panel: "rgb(var(--c-panel) / <alpha-value>)",
+        panel2: "rgb(var(--c-panel2) / <alpha-value>)",
+        fg: "rgb(var(--c-fg) / <alpha-value>)",
+        mute: "rgb(var(--c-mute) / <alpha-value>)",
+        turq: "rgb(var(--c-turq) / <alpha-value>)",
+        brass: "rgb(var(--c-brass) / <alpha-value>)",
+        line: "rgb(var(--c-line) / <alpha-value>)",
         // Core Palette from Master Specification
         "deep-navy": "#101827",
         "midnight-blue": "#182A42",
@@ -52,6 +60,8 @@ module.exports = {
         },
       },
       fontFamily: {
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        body: ["var(--font-body)", "system-ui", "sans-serif"],
         sans: [
           "-apple-system",
           "BlinkMacSystemFont",
