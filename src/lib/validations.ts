@@ -92,7 +92,7 @@ export const certificateCreateSchema = z.object({
   credentialUrl: z.string().max(500).nullish(),
   credentialId: z.string().max(200).nullish(),
   imageUrl: z.string().min(1).max(500),
-  category: z.enum(['ACADEMIC', 'DIPLOMACY', 'LEADERSHIP', 'EXPEDITION', 'LANGUAGE', 'OLYMPIAD', 'COMPETITION', 'COURSE', 'PUBLICATION']).default('ACADEMIC'),
+  category: z.enum(['ACADEMIC', 'DIPLOMACY', 'LEADERSHIP', 'EXPEDITION', 'LANGUAGE', 'OLYMPIAD', 'COMPETITION', 'COURSE', 'PUBLICATION', 'DOCUMENT']).default('ACADEMIC'),
   featured: z.boolean().default(true),
   order: z.coerce.number().int().default(0),
 });

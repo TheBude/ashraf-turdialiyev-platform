@@ -257,6 +257,20 @@ const certificates = [
     category: 'OLYMPIAD',
     order: 9,
   },
+  {
+    ...mk(
+      'Motivation letter — Statistics Committee scholarship programme',
+      'Motivatsion xat — Statistika qo‘mitasi stipendiya dasturi',
+      'Мотивационное письмо — стипендиальная программа Комитета по статистике',
+      'Motivasyon mektubu — İstatistik Komitesi burs programı'
+    ),
+    issuer: 'Tashkent State University of Economics, Samarkand branch',
+    issueDate: new Date('2025-01-01'),
+    imageUrl: '/documents/thumbs/motivation-letter.webp',
+    credentialUrl: '/documents/awards/motivation-letter.pdf',
+    category: 'DOCUMENT',
+    order: 10,
+  },
 ];
 
 /* ---------------- Publication certificates (one per article) ---------------- */

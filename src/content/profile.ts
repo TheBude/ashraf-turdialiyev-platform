@@ -514,7 +514,7 @@ export const TRAVEL_GALLERY: { src: string; caption: L }[] = [
 /* Achievements (awards / documents)                                   */
 /* ------------------------------------------------------------------ */
 
-export type AwardKind = 'LANGUAGE' | 'OLYMPIAD' | 'COMPETITION' | 'COURSE' | 'PUBLICATION';
+export type AwardKind = 'LANGUAGE' | 'OLYMPIAD' | 'COMPETITION' | 'COURSE' | 'PUBLICATION' | 'DOCUMENT';
 
 export interface Award {
   id: string;
@@ -530,6 +530,16 @@ export interface Award {
 }
 
 export const AWARDS: Award[] = [
+  {
+    id: 'motivation-letter',
+    kind: 'DOCUMENT',
+    title: L('Motivatsion xat — Statistika qo‘mitasi stipendiya dasturi', 'Motivation letter — Statistics Committee scholarship programme', 'Мотивационное письмо — стипендиальная программа Комитета по статистике', 'Motivasyon mektubu — İstatistik Komitesi burs programı'),
+    issuer: L('Toshkent davlat iqtisodiyot universiteti Samarqand filiali', 'Tashkent State University of Economics, Samarkand branch', 'Ташкентский государственный экономический университет, Самаркандский филиал', 'Taşkent Devlet İktisat Üniversitesi Semerkant Şubesi'),
+    date: L('2025-yil', '2025', '2025 год', '2025'),
+    year: 2025,
+    thumb: '/documents/thumbs/motivation-letter.webp',
+    pdf: '/documents/awards/motivation-letter.pdf',
+  },
   {
     id: 'ielts',
     kind: 'LANGUAGE',
@@ -661,6 +671,7 @@ export const KIND_LABEL: Record<string, L> = {
   COMPETITION: L('Tanlov', 'Contest', 'Конкурс', 'Yarışma'),
   COURSE: L('Kurs', 'Course', 'Курс', 'Kurs'),
   PUBLICATION: L('Nashr', 'Publication', 'Публикация', 'Yayın'),
+  DOCUMENT: L('Hujjat', 'Document', 'Документ', 'Belge'),
   OTHER: L('Boshqa', 'Other', 'Другое', 'Diğer'),
 };
 

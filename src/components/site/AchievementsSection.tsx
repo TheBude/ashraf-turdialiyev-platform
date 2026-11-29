@@ -42,8 +42,17 @@ export function IeltsCard({ locale }: { locale: string }) {
           ))}
         </div>
 
-        <div className="md:col-span-3 flex md:flex-col gap-3">
-          <a href="/documents/awards/ielts-trf.pdf" target="_blank" rel="noopener noreferrer" className="btn-outline !text-xs !py-2.5 justify-center flex-1">
+        <div className="md:col-span-3 flex flex-col gap-3">
+          <a
+            href="/documents/awards/ielts-trf.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block rounded-xl overflow-hidden border border-line/10 shadow-lg bg-panel2 hover:-translate-y-1 transition-transform"
+            aria-label="IELTS Test Report Form"
+          >
+            <img src="/documents/thumbs/ielts-trf.webp" alt="IELTS Test Report Form" loading="lazy" className="w-full h-auto block" />
+          </a>
+          <a href="/documents/awards/ielts-trf.pdf" target="_blank" rel="noopener noreferrer" className="btn-outline !text-xs !py-2.5 justify-center">
             <Download className="w-3.5 h-3.5" /> {pick(UI.labels.openPdf, locale)}
           </a>
         </div>
@@ -61,7 +70,7 @@ export default async function AchievementsSection({
   full?: boolean;
   index?: string;
 }) {
-  const awards = (await getAwards(locale)).filter((a) => !a.pdf?.includes('ielts-trf'));
+  const awards = await getAwards(locale);
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">

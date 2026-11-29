@@ -54,7 +54,7 @@ export async function getAwards(locale: string): Promise<AwardView[]> {
         issuer: r.issuer,
         date: fmt(r.issueDate, locale),
         year: r.issueDate.getFullYear(),
-        kind: ['LANGUAGE', 'OLYMPIAD', 'COMPETITION', 'COURSE', 'PUBLICATION'].includes(r.category) ? r.category : 'OTHER',
+        kind: ['LANGUAGE', 'OLYMPIAD', 'COMPETITION', 'COURSE', 'PUBLICATION', 'DOCUMENT'].includes(r.category) ? r.category : 'OTHER',
         thumb: r.imageUrl,
         pdf: r.credentialUrl || undefined,
         featured: r.order === 1,
